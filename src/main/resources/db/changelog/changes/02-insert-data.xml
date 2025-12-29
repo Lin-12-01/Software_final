@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.31.xsd">
+
+    <!-- ROLES -->
+    <changeSet id="007-insert-roles" author="final">
+        <insert tableName="roles">
+            <column name="name" value="ADMIN"/>
+        </insert>
+        <insert tableName="roles">
+            <column name="name" value="USER"/>
+        </insert>
+        <insert tableName="roles">
+            <column name="name" value="MANAGER"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="008-insert-users" author="final">
+        <insert tableName="users">
+            <column name="email" value="admin@company.kz"/>
+            <column name="password" value="$2a$10$7QyRZkXvF1QJzX8KZxX9sOeXjFv9nJHcXQwqv5YxH5Z9YcKpYF9R6"/>
+            <column name="full_name" value="Иванов Сергей Петрович"/>
+            <column name="blocked" valueBoolean="false"/>
+        </insert>
+
+        <insert tableName="users">
+            <column name="email" value="user1@company.kz"/>
+            <column name="password" value="$2a$10$7QyRZkXvF1QJzX8KZxX9sOeXjFv9nJHcXQwqv5YxH5Z9YcKpYF9R6"/>
+            <column name="full_name" value="Петров Алексей Николаевич"/>
+            <column name="blocked" valueBoolean="false"/>
+        </insert>
+
+        <insert tableName="users">
+            <column name="email" value="user2@company.kz"/>
+            <column name="password" value="$2a$10$7QyRZkXvF1QJzX8KZxX9sOeXjFv9nJHcXQwqv5YxH5Z9YcKpYF9R6"/>
+            <column name="full_name" value="Сидорова Анна Викторовна"/>
+            <column name="blocked" valueBoolean="false"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
